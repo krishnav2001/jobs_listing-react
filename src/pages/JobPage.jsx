@@ -1,7 +1,7 @@
 import { useLoaderData, useNavigate, Link } from 'react-router-dom';
 import { FaArrowLeft, FaMapMarker } from 'react-icons/fa';
 import { toast } from 'react-toastify';
-import jobsData from '../jobs.json';
+import { getStoredJobs } from '../utils/jobStorage';
 
 const JobPage = ({ deleteJob }) => {
   const navigate = useNavigate();
@@ -73,7 +73,6 @@ const JobPage = ({ deleteJob }) => {
               </div>
             </main>
 
-            {/* Sidebar */}
             <aside>
               <div className='bg-white p-6 rounded-lg shadow-md'>
                 <h3 className='text-xl font-bold mb-6'>Company Info</h3>
@@ -121,7 +120,7 @@ const JobPage = ({ deleteJob }) => {
 };
 
 const jobLoader = async ({ params }) => {
-  const allJobs = Array.isArray(jobsData) ? jobsData : jobsData.jobs || [];
+  const allJobs = getStoredJobs();
   return allJobs.find((item) => String(item.id) === String(params.id)) || null;
 };
 

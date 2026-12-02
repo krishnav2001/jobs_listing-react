@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import JobListing from './JobListing';
 import Spinner from './Spinner';
-import jobsData from '../jobs.json';
+import { getStoredJobs } from '../utils/jobStorage';
 
 const JobListings = ({ isHome = false }) => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const allJobs = jobsData.jobs || jobsData;
+    const allJobs = getStoredJobs();
     setJobs(isHome ? allJobs.slice(0, 3) : allJobs);
     setLoading(false);
   }, [isHome]);
