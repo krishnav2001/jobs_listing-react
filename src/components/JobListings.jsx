@@ -1,27 +1,16 @@
 import { useState, useEffect } from 'react';
 import JobListing from './JobListing';
 import Spinner from './Spinner';
+import jobsData from '../jobs.json';
 
 const JobListings = ({ isHome = false }) => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchJobs = async () => {
-      const apiUrl = '/api/jobs';
-      try {
-        const res = await fetch(apiUrl);
-        const data = await res.json();
-        const jobList = Array.isArray(data) ? data : data.data || [];
-        setJobs(isHome ? jobList.slice(0, 3) : jobList);
-      } catch (error) {
-        console.log('Error fetching data', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchJobs();
+    const allJobs = jobsData.jobs || jobsData;
+    setJobs(isHome ? allJobs.slice(0, 3) : allJobs);
+    setLoading(false);
   }, [isHome]);
 
   return (

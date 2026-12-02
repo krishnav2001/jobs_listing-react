@@ -1,11 +1,10 @@
-import { useParams, useLoaderData, useNavigate } from 'react-router-dom';
+import { useLoaderData, useNavigate, Link } from 'react-router-dom';
 import { FaArrowLeft, FaMapMarker } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import jobsData from '../jobs.json';
 
 const JobPage = ({ deleteJob }) => {
   const navigate = useNavigate();
-  const { id } = useParams();
   const job = useLoaderData();
 
   const onDeleteClick = (jobId) => {
@@ -21,6 +20,17 @@ const JobPage = ({ deleteJob }) => {
 
     navigate('/jobs');
   };
+
+  if (!job) {
+    return (
+      <section className='container m-auto py-10 px-6 text-center'>
+        <h2 className='text-2xl font-bold text-gray-700 mb-4'>Job Not Found</h2>
+        <Link to='/jobs' className='text-indigo-500 hover:text-indigo-600'>
+          Back to Job Listings
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <>
@@ -63,7 +73,7 @@ const JobPage = ({ deleteJob }) => {
               </div>
             </main>
 
-            {/* <!-- Sidebar --> */}
+            {/* Sidebar */}
             <aside>
               <div className='bg-white p-6 rounded-lg shadow-md'>
                 <h3 className='text-xl font-bold mb-6'>Company Info</h3>
@@ -83,7 +93,6 @@ const JobPage = ({ deleteJob }) => {
                 <h3 className='text-xl'>Contact Phone:</h3>
 
                 <p className='my-2 bg-indigo-100 p-2 font-bold'>
-                  {' '}
                   {job.company.contactPhone}
                 </p>
               </div>
@@ -112,9 +121,8 @@ const JobPage = ({ deleteJob }) => {
 };
 
 const jobLoader = async ({ params }) => {
-  const res = await fetch(`/api/jobs/${params.id}`);
-  const data = await res.json();
-  return data;
+  const allJobs = Array.isArray(jobsData) ? jobsData : jobsData.jobs || [];
+  return allJobs.find((item) => String(item.id) === String(params.id)) || null;
 };
 
 export { JobPage as default, jobLoader };
